@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-
 import '../../core/constants/strings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../services/auth_service.dart';
@@ -34,142 +33,148 @@ class HomeScreen extends ConsumerWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Welcome & Quick Book Hero
+          // Emotional Hero Header Card
           SectionCard(
-            backgroundColor: AppColors.cream,
-            padding: const EdgeInsets.all(24),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final isWide = constraints.maxWidth >= 640;
-                final welcomeInfo = Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+            backgroundColor: AppColors.white,
+            padding: const EdgeInsets.all(26),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    Text(
-                      fullName.isNotEmpty
-                          ? 'Welcome back, $fullName'
-                          : 'Welcome to Mitra Care',
-                      style: const TextStyle(
-                        color: AppColors.darkText,
-                        fontSize: 28,
-                        fontWeight: FontWeight.w800,
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: AppColors.lavenderTint,
+                        borderRadius: BorderRadius.circular(8),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Book admin-verified, non-clinical companions for hospital visits, home companionship, social outings, daily errands, and tech help.',
-                      style: TextStyle(
-                        color: AppColors.greyText,
-                        fontSize: 16,
-                        height: 1.5,
-                      ),
-                    ),
-                    if (isProfileIncomplete) ...[
-                      const SizedBox(height: 14),
-                      InkWell(
-                        onTap: () => context.go('/profile-setup'),
-                        borderRadius: BorderRadius.circular(14),
-                        child: Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: AppColors.secondary.withValues(alpha: 0.25),
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          child: const Row(
-                            children: [
-                              Icon(
-                                Icons.info_outline,
-                                color: AppColors.darkText,
-                              ),
-                              SizedBox(width: 10),
-                              Expanded(
-                                child: Text(
-                                  'Complete your profile (name & phone) for faster booking.',
-                                  style: TextStyle(
-                                    color: AppColors.darkText,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
-                              Icon(
-                                Icons.chevron_right,
-                                color: AppColors.darkText,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
-                );
-
-                final quickActions = Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    ElevatedButton.icon(
-                      onPressed: () => context.go('/book'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        foregroundColor: Colors.white,
-                        minimumSize: const Size(0, 60),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                      ),
-                      icon: const Icon(Icons.add_circle_outline),
-                      label: const Text(
-                        'Quick Book Companion',
+                      child: const Text(
+                        'BECAUSE BEING THERE MATTERS',
                         style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w800,
+                          color: AppColors.primary,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.8,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 10),
-                    OutlinedButton.icon(
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  fullName.isNotEmpty ? 'Hello, $fullName' : 'Thoughtful care for your parents.',
+                  style: const TextStyle(
+                    color: AppColors.darkText,
+                    fontSize: 30,
+                    fontWeight: FontWeight.w900,
+                    height: 1.15,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Arrange trusted, police-verified non-clinical companionship for hospital visits, daily errands, home company, and special outings.',
+                  style: TextStyle(
+                    color: AppColors.greyText,
+                    fontSize: 16,
+                    height: 1.5,
+                  ),
+                ),
+                if (isProfileIncomplete) ...[
+                  const SizedBox(height: 16),
+                  InkWell(
+                    onTap: () => context.go('/profile-setup'),
+                    borderRadius: BorderRadius.circular(14),
+                    child: Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppColors.secondary.withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: const Row(
+                        children: [
+                          Icon(Icons.info_outline, color: AppColors.darkText),
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              'Complete your profile (name & phone) for faster booking.',
+                              style: TextStyle(
+                                color: AppColors.darkText,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          Icon(Icons.chevron_right, color: AppColors.darkText),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 22),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: () => context.go('/book'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: Colors.white,
+                          minimumSize: const Size(0, 56),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(28),
+                          ),
+                        ),
+                        icon: const Icon(Icons.add_circle_outline),
+                        label: const Text(
+                          'Reserve a Spot',
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    OutlinedButton(
                       onPressed: () => context.go('/companions'),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.primary,
-                        side: const BorderSide(
-                          color: AppColors.primary,
-                          width: 1.5,
+                        side: const BorderSide(color: AppColors.primary, width: 1.5),
+                        minimumSize: const Size(0, 56),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(28),
                         ),
-                        minimumSize: const Size(0, 52),
                       ),
-                      icon: const Icon(Icons.verified_user_outlined),
-                      label: const Text(
-                        'Browse Verified Companions',
-                        style: TextStyle(fontWeight: FontWeight.w700),
+                      child: const Text(
+                        'Companions',
+                        style: TextStyle(fontWeight: FontWeight.w800),
                       ),
                     ),
                   ],
-                );
+                ),
+              ],
+            ),
+          ),
 
-                if (isWide) {
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(flex: 3, child: welcomeInfo),
-                      const SizedBox(width: 24),
-                      Expanded(flex: 2, child: quickActions),
-                    ],
-                  );
-                }
+          const SizedBox(height: 20),
 
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    welcomeInfo,
-                    const SizedBox(height: 20),
-                    quickActions,
-                  ],
-                );
-              },
+          // Trust Strip
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(
+              color: AppColors.successTint,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.success.withValues(alpha: 0.3)),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: const [
+                _TrustBadge(icon: Icons.verified_user, label: '100% Verified'),
+                _TrustBadge(icon: Icons.favorite, label: 'Warm Care'),
+                _TrustBadge(icon: Icons.notifications_active, label: 'Live Updates'),
+              ],
             ),
           ),
 
           const SizedBox(height: 24),
 
-          // Active & Upcoming & Previous Visits Summary
+          // Active & Upcoming Visits Summary
           bookingsAsync.when(
             loading: () => const SectionCard(
               child: Center(
@@ -193,21 +198,15 @@ class HomeScreen extends ConsumerWidget {
               ),
             ),
             data: (bookings) {
-              final active = bookings
-                  .where((b) => b.status == 'in_progress')
-                  .toList();
+              final active = bookings.where((b) => b.status == 'in_progress').toList();
               final upcoming = bookings
-                  .where(
-                    (b) =>
-                        b.status == 'requested' ||
-                        b.status == 'confirmed' ||
-                        b.status == 'assigned',
-                  )
+                  .where((b) =>
+                      b.status == 'requested' ||
+                      b.status == 'confirmed' ||
+                      b.status == 'assigned')
                   .toList();
               final previous = bookings
-                  .where(
-                    (b) => b.status == 'completed' || b.status == 'cancelled',
-                  )
+                  .where((b) => b.status == 'completed' || b.status == 'cancelled')
                   .toList();
 
               return Column(
@@ -220,9 +219,7 @@ class HomeScreen extends ConsumerWidget {
                       route: '/bookings',
                     ),
                     const SizedBox(height: 12),
-                    ...active
-                        .take(2)
-                        .map((b) => _BookingSummaryTile(booking: b)),
+                    ...active.take(2).map((b) => _BookingSummaryTile(booking: b)),
                     const SizedBox(height: 20),
                   ],
                   _SectionHeader(
@@ -235,15 +232,12 @@ class HomeScreen extends ConsumerWidget {
                     SectionCard(
                       child: Row(
                         children: [
-                          const Icon(
-                            Icons.event_available,
-                            color: AppColors.primary,
-                            size: 32,
-                          ),
+                          const Icon(Icons.event_available,
+                              color: AppColors.primary, size: 32),
                           const SizedBox(width: 14),
                           const Expanded(
                             child: Text(
-                              'No upcoming visits scheduled yet. Tap Quick Book Companion to schedule a visit.',
+                              'No upcoming visits scheduled yet. Tap Reserve a Spot to schedule care for your parents.',
                               style: TextStyle(
                                 color: AppColors.greyText,
                                 fontSize: 15,
@@ -254,9 +248,7 @@ class HomeScreen extends ConsumerWidget {
                       ),
                     )
                   else
-                    ...upcoming
-                        .take(3)
-                        .map((b) => _BookingSummaryTile(booking: b)),
+                    ...upcoming.take(3).map((b) => _BookingSummaryTile(booking: b)),
                   if (previous.isNotEmpty) ...[
                     const SizedBox(height: 20),
                     _SectionHeader(
@@ -265,9 +257,7 @@ class HomeScreen extends ConsumerWidget {
                       route: '/bookings',
                     ),
                     const SizedBox(height: 12),
-                    ...previous
-                        .take(2)
-                        .map((b) => _BookingSummaryTile(booking: b)),
+                    ...previous.take(2).map((b) => _BookingSummaryTile(booking: b)),
                   ],
                 ],
               );
@@ -278,7 +268,7 @@ class HomeScreen extends ConsumerWidget {
 
           // Services Section
           const _SectionHeader(
-            title: 'Non-Clinical Services',
+            title: 'Our Services',
             actionLabel: 'See All Services',
             route: '/services',
           ),
@@ -287,18 +277,18 @@ class HomeScreen extends ConsumerWidget {
             loading: () => const Center(
               child: CircularProgressIndicator(color: AppColors.secondary),
             ),
-            error: (e, _) =>
-                SectionCard(child: Text('Unable to load services: $e')),
+            error: (e, _) => SectionCard(
+              child: Text('Unable to load services: $e'),
+            ),
             data: (services) {
               return LayoutBuilder(
                 builder: (context, constraints) {
                   final columns = constraints.maxWidth >= 820
                       ? 3
                       : (constraints.maxWidth >= 560 ? 2 : 1);
-                  const spacing = 14.0;
+                  const spacing = 16.0;
                   final itemWidth =
-                      (constraints.maxWidth - spacing * (columns - 1)) /
-                      columns;
+                      (constraints.maxWidth - spacing * (columns - 1)) / columns;
 
                   return Wrap(
                     spacing: spacing,
@@ -324,18 +314,15 @@ class HomeScreen extends ConsumerWidget {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: AppColors.cream,
+              color: AppColors.white,
               borderRadius: BorderRadius.circular(18),
               border: Border.all(color: AppColors.secondary, width: 1.5),
             ),
             child: const Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  Icons.health_and_safety_outlined,
-                  color: AppColors.primary,
-                  size: 26,
-                ),
+                Icon(Icons.health_and_safety_outlined,
+                    color: AppColors.primary, size: 26),
                 SizedBox(width: 12),
                 Expanded(
                   child: Text(
@@ -382,8 +369,7 @@ class HomeScreen extends ConsumerWidget {
                     const SizedBox(height: 8),
                     notificationsAsync.when(
                       loading: () => const Text('Loading updates...'),
-                      error: (_, _) =>
-                          const Text('Could not load notifications.'),
+                      error: (_, _) => const Text('Could not load notifications.'),
                       data: (items) {
                         if (items.isEmpty) {
                           return const Text(
@@ -458,10 +444,7 @@ class HomeScreen extends ConsumerWidget {
                         ),
                         OutlinedButton.icon(
                           onPressed: () => context.go('/safety'),
-                          icon: const Icon(
-                            Icons.verified_user_outlined,
-                            size: 18,
-                          ),
+                          icon: const Icon(Icons.verified_user_outlined, size: 18),
                           label: const Text('Safety Guidelines'),
                         ),
                         OutlinedButton.icon(
@@ -486,12 +469,43 @@ class HomeScreen extends ConsumerWidget {
                 );
               }
               return Column(
-                children: [notifCard, const SizedBox(height: 16), supportCard],
+                children: [
+                  notifCard,
+                  const SizedBox(height: 16),
+                  supportCard,
+                ],
               );
             },
           ),
+          const SizedBox(height: 30),
         ],
       ),
+    );
+  }
+}
+
+class _TrustBadge extends StatelessWidget {
+  final IconData icon;
+  final String label;
+
+  const _TrustBadge({required this.icon, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, color: AppColors.success, size: 18),
+        const SizedBox(width: 6),
+        Text(
+          label,
+          style: const TextStyle(
+            color: AppColors.darkText,
+            fontSize: 13,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ],
     );
   }
 }
@@ -516,7 +530,7 @@ class _SectionHeader extends StatelessWidget {
           child: Text(
             title,
             style: const TextStyle(
-              color: Colors.white,
+              color: AppColors.darkText,
               fontSize: 22,
               fontWeight: FontWeight.w800,
             ),
@@ -527,7 +541,7 @@ class _SectionHeader extends StatelessWidget {
           child: Text(
             actionLabel,
             style: const TextStyle(
-              color: AppColors.secondary,
+              color: AppColors.primary,
               fontWeight: FontWeight.bold,
               fontSize: 15,
             ),
