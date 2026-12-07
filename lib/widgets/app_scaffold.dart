@@ -15,6 +15,53 @@ class _NavItem {
   const _NavItem(this.label, this.route, this.icon);
 }
 
+class _BottomNavItem extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String route;
+  final String currentLocation;
+
+  const _BottomNavItem({
+    required this.icon,
+    required this.label,
+    required this.route,
+    required this.currentLocation,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final selected =
+        currentLocation == route ||
+        (route == '/dashboard' && currentLocation == '/');
+    return InkWell(
+      onTap: () => context.go(route),
+      borderRadius: BorderRadius.circular(16),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              color: selected ? AppColors.primary : AppColors.greyText,
+              size: 24,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              style: TextStyle(
+                color: selected ? AppColors.primary : AppColors.greyText,
+                fontSize: 12,
+                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class AppScaffold extends ConsumerWidget {
   final String bannerText;
   final Widget body;
@@ -26,7 +73,7 @@ class AppScaffold extends ConsumerWidget {
 
   const AppScaffold({
     super.key,
-    this.bannerText = 'Mitra Care • Verified Non-Clinical Senior Companionship',
+    this.bannerText = 'DNM Care • On-Demand Senior Companionship in Mumbai',
     required this.body,
     this.headerAction,
     this.showHeader = true,
@@ -93,6 +140,64 @@ class AppScaffold extends ConsumerWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       floatingActionButton: floatingActionButton,
+      bottomNavigationBar: isLoggedIn && showNavigation && !isDesktop
+          ? Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.08),
+                    blurRadius: 12,
+                    offset: const Offset(0, -4),
+                  ),
+                ],
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(24),
+                ),
+              ),
+              child: SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      _BottomNavItem(
+                        icon: Icons.home_rounded,
+                        label: 'Home',
+                        route: role == 'admin'
+                            ? '/admin/dashboard'
+                            : (role == 'companion'
+                                ? '/companion/dashboard'
+                                : '/dashboard'),
+                        currentLocation: currentLocation,
+                      ),
+                      _BottomNavItem(
+                        icon: Icons.calendar_month_rounded,
+                        label: 'Bookings',
+                        route: '/bookings',
+                        currentLocation: currentLocation,
+                      ),
+                      _BottomNavItem(
+                        icon: Icons.people_rounded,
+                        label: 'Companions',
+                        route: '/companions',
+                        currentLocation: currentLocation,
+                      ),
+                      _BottomNavItem(
+                        icon: Icons.person_rounded,
+                        label: 'Profile',
+                        route: '/profile',
+                        currentLocation: currentLocation,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            )
+          : null,
       endDrawer: isLoggedIn && showNavigation && !isDesktop
           ? Drawer(
               backgroundColor: AppColors.white,
@@ -239,19 +344,32 @@ class AppScaffold extends ConsumerWidget {
             if (bannerText.isNotEmpty)
               Container(
                 width: double.infinity,
-                color: AppColors.darkText,
+                color: AppColors.primary,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
                   vertical: 10,
                 ),
-                child: Text(
-                  bannerText,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: AppColors.secondary,
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                  ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(
+                      Icons.campaign_outlined,
+                      color: AppColors.secondary,
+                      size: 18,
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        bannerText,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             if (showHeader)
@@ -279,7 +397,7 @@ class AppScaffold extends ConsumerWidget {
                                   }
                                 }
                               : () => context.go('/welcome'),
-                          child: const LogoWidget(iconSize: 30, fontSize: 21),
+                          child: const LogoWidget(iconSize: 32, fontSize: 22),
                         ),
                         if (isDesktop && navItems.isNotEmpty) ...[
                           const SizedBox(width: 24),
@@ -408,7 +526,7 @@ class AppScaffold extends ConsumerWidget {
                   constraints: BoxConstraints(maxWidth: maxContentWidth),
                   child: SingleChildScrollView(
                     padding: EdgeInsets.symmetric(
-                      horizontal: isDesktop ? 32 : 20,
+                      horizontal: isDesktop ? 32 : 16,
                       vertical: 24,
                     ),
                     child: body,
