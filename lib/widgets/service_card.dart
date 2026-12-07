@@ -17,7 +17,9 @@ IconData iconForServiceName(String name) {
 
 String imageUrlForService(String name) {
   final lower = name.toLowerCase();
-  if (lower.contains('social') || lower.contains('outing')) {
+  if (lower.contains('social') ||
+      lower.contains('outing') ||
+      lower.contains('companion')) {
     return 'https://images.unsplash.com/photo-1516307365426-fea591f28e46?auto=format&fit=crop&w=600&q=80';
   }
   if (lower.contains('errand')) {

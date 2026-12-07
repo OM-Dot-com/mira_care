@@ -313,8 +313,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 12,
+                  runSpacing: 8,
                   children: [
                     Text(
                       'Account Profile',
@@ -345,12 +348,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 4),
                 Text(
                   'Manage your account details and saved preferences.',
                   style: TextStyle(color: subtitleColor, fontSize: 15),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 16),
 
                 // Personal Details Card
                 SectionCard(
@@ -365,7 +368,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           fontWeight: FontWeight.w800,
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 12),
                       Text(
                         'Email Address (Read-only)',
                         style: TextStyle(
@@ -374,23 +377,23 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 2),
                       Text(
                         email,
                         style: TextStyle(
                           color: headingColor,
-                          fontSize: 16,
+                          fontSize: 15,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 18),
+                      const SizedBox(height: 14),
                       CustomTextField(
                         controller: _fullNameController,
                         label: 'Full Name',
                         hintText: 'Enter your full name',
                         validator: Validators.validateFullName,
                       ),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 12),
                       CustomTextField(
                         controller: _phoneController,
                         label: 'Phone Number',
@@ -398,7 +401,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         keyboardType: TextInputType.phone,
                         validator: Validators.validatePhone,
                       ),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 16),
                       SizedBox(
                         width: double.infinity,
                         child: CustomButton(
@@ -411,12 +414,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                const SizedBox(height: 16),
 
                 // Senior Profiles Section (For Family)
                 if (role == 'family') ...[
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 12,
+                    runSpacing: 6,
                     children: [
                       Text(
                         'Senior Citizens in Care',
@@ -434,7 +440,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
                   seniorsAsync.when(
                     loading: () => const Center(
                       child: CircularProgressIndicator(
@@ -446,7 +452,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       if (seniors.isEmpty) {
                         return SectionCard(
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            padding: const EdgeInsets.symmetric(vertical: 8),
                             child: Row(
                               children: [
                                 const Icon(
@@ -472,7 +478,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       return Column(
                         children: seniors.map((s) {
                           return Container(
-                            margin: const EdgeInsets.only(bottom: 12),
+                            margin: const EdgeInsets.only(bottom: 10),
                             child: SectionCard(
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -535,12 +541,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       );
                     },
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 16),
                 ],
 
                 // Saved Addresses Section
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 12,
+                  runSpacing: 6,
                   children: [
                     Text(
                       'Saved Addresses',
@@ -557,7 +566,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
                 addressesAsync.when(
                   loading: () => const Center(
                     child: CircularProgressIndicator(
@@ -569,7 +578,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     if (addrs.isEmpty) {
                       return SectionCard(
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          padding: const EdgeInsets.symmetric(vertical: 8),
                           child: Row(
                             children: [
                               const Icon(
@@ -595,7 +604,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     return Column(
                       children: addrs.map((a) {
                         return Container(
-                          margin: const EdgeInsets.only(bottom: 12),
+                          margin: const EdgeInsets.only(bottom: 10),
                           child: SectionCard(
                             child: Row(
                               children: [
@@ -637,7 +646,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   },
                 ),
 
-                const SizedBox(height: 40),
+                const SizedBox(height: 32),
               ],
             ),
           );
