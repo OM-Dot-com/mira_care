@@ -45,7 +45,6 @@ class BookingService {
           'p_end_time': endTime.toUtc().toIso8601String(),
           'p_address': address.trim(),
           'p_notes': notes != null && notes.trim().isNotEmpty ? notes.trim() : null,
-          'p_companion_id': companionId,
         },
       );
       return response.toString();
@@ -81,9 +80,7 @@ class BookingService {
     try {
       final response = await _client
           .from('bookings')
-          .select(
-            '*, companion_profile:profiles!bookings_companion_id_fkey(full_name, phone)',
-          )
+          .select('*, companion_profile:profiles!bookings_companion_id_fkey(full_name, phone)')
           .eq('family_id', user.id)
           .order('start_time', ascending: false);
 
@@ -103,11 +100,7 @@ class BookingService {
     try {
       final response = await _client
           .from('bookings')
-          .select(
-            '*, '
-            'companion_profile:profiles!bookings_companion_id_fkey(full_name, phone), '
-            'family_profile:profiles!bookings_family_id_fkey(full_name, phone)',
-          )
+          .select('*, companion_profile:profiles!bookings_companion_id_fkey(full_name, phone)')
           .eq('id', bookingId)
           .maybeSingle();
 
