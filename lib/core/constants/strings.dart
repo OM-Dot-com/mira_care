@@ -1,28 +1,21 @@
 class AppStrings {
-  static const String appName = 'Mitra Care';
-  static const String appTagline =
-      'Trusted non-clinical companionship for your parents';
-  static const String bannerLaunching =
-      'Mitra Care • Verified Non-Clinical Senior Companionship';
+  static const String appName = 'DNM Care';
+  static const String appFullName = 'Dad N Mom Care';
+  static const String appTagline = 'Care, companionship and comfort.';
+  static const String bannerLaunching = 'DNM Care • On-Demand Senior Companionship in Mumbai';
 
   // Services
-  static const String hospitalVisit = 'Hospital Visit Companion';
-  static const String homeCompanionship = 'Home Companionship';
-  static const String socialOutings = 'Social Outings';
-  static const String dailyErrands = 'Daily Errand Assistance';
+  static const String hospitalVisit = 'Hospital Visit Companions';
+  static const String homeCompanionship = 'Home Companions';
+  static const String socialOutings = 'Social Companions';
+  static const String dailyErrands = 'Errand Companions';
   static const String techAssistance = 'Technology Assistance';
 
   // Trust Points
-  static const String trustPolice =
-      'Admin-verified companions with ID & background checks';
-  static const String trustLiveUpdates =
-      'Clear visit status updates for families';
-  static const String trustPayLater =
-      'Transparent hourly pricing before confirmation';
+  static const String trustPolice = 'Police-verified companions';
+  static const String trustLiveUpdates = 'Live updates for your family';
+  static const String trustPayLater = 'Pay only after plan confirmation';
 
   // Exclusions note
-  static const String nonClinicalNote =
-      'Important: Mitra Care provides non-clinical companionship only. '
-      'We do NOT provide clinical nursing, medical treatment, emergency medical care, '
-      'cooking services, or housekeeping services. In a medical emergency, contact local emergency services immediately.';
+  static const String nonClinicalNote = 'Note: DNM Care provides non-clinical senior companionship. We do not provide cooking, housekeeping, clinical nursing, or emergency care.';
 }

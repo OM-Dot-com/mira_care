@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/constants/strings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../services/auth_service.dart';
 import '../../widgets/logo_widget.dart';
@@ -58,24 +59,24 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            children: const [
-              LogoWidget(
+            children: [
+              const LogoWidget(
                 iconSize: 56,
                 fontSize: 34,
                 textColor: Colors.white,
-                iconColor: AppColors.secondary,
               ),
-              SizedBox(height: 12),
-              Text(
-                'Verified Senior Companionship',
+              const SizedBox(height: 14),
+              const Text(
+                AppStrings.appTagline,
                 style: TextStyle(
-                  color: AppColors.cream,
+                  color: AppColors.secondary,
                   fontSize: 16,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.5,
                 ),
               ),
-              SizedBox(height: 32),
-              CircularProgressIndicator(color: AppColors.secondary),
+              const SizedBox(height: 36),
+              const CircularProgressIndicator(color: AppColors.secondary),
             ],
           ),
         ),
