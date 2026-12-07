@@ -9,7 +9,7 @@ class LogoWidget extends StatelessWidget {
 
   const LogoWidget({
     super.key,
-    this.iconSize = 34,
+    this.iconSize = 36,
     this.fontSize = 22,
     this.textColor = AppColors.darkText,
   });
@@ -19,24 +19,31 @@ class LogoWidget extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
+        // Official DNM Care Icon representation (Purple rounded square with family heart symbol)
         Container(
-          width: iconSize + 12,
-          height: iconSize + 12,
+          width: iconSize + 10,
+          height: iconSize + 10,
           decoration: BoxDecoration(
             color: AppColors.primary,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: AppColors.primary.withValues(alpha: 0.3),
-                blurRadius: 8,
-                offset: const Offset(0, 3),
+                color: AppColors.primary.withValues(alpha: 0.25),
+                blurRadius: 6,
+                offset: const Offset(0, 2),
               ),
             ],
           ),
-          child: const Stack(
+          child: Stack(
             alignment: Alignment.center,
             children: [
-              Icon(Icons.favorite, color: AppColors.secondary, size: 22),
+              // Two people silhouettes
+              Icon(Icons.people, color: Colors.white, size: iconSize * 0.62),
+              // Center small red/secondary heart
+              const Positioned(
+                bottom: 8,
+                child: Icon(Icons.favorite, color: AppColors.rose, size: 12),
+              ),
             ],
           ),
         ),
@@ -57,13 +64,13 @@ class LogoWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                'Dad N Mom Care',
+                'DAD N MOM CARE',
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: AppColors.secondary,
-                  fontSize: fontSize * 0.45,
+                  color: AppColors.greyText,
+                  fontSize: fontSize * 0.42,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: 0.5,
+                  letterSpacing: 1.2,
                 ),
               ),
             ],

@@ -162,9 +162,11 @@ class HomeScreen extends ConsumerWidget {
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.success.withValues(alpha: 0.3)),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: const [
+            child: const Wrap(
+              spacing: 16,
+              runSpacing: 8,
+              alignment: WrapAlignment.spaceAround,
+              children: [
                 _TrustBadge(icon: Icons.verified_user, label: '100% Verified'),
                 _TrustBadge(icon: Icons.favorite, label: 'Warm Care'),
                 _TrustBadge(icon: Icons.notifications_active, label: 'Live Updates'),

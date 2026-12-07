@@ -16,7 +16,7 @@ class MitraCareApp extends ConsumerWidget {
     final isDarkMode = ref.watch(darkModeProvider);
 
     return MaterialApp.router(
-      title: 'Mitra Care',
+      title: 'DNM Care',
       debugShowCheckedModeBanner: false,
       routerConfig: router,
       themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
@@ -34,8 +34,9 @@ class MitraCareApp extends ConsumerWidget {
           seedColor: AppColors.primary,
           primary: AppColors.primary,
           secondary: AppColors.secondary,
+          surface: AppColors.white,
         ),
-        scaffoldBackgroundColor: AppColors.primary,
+        scaffoldBackgroundColor: AppColors.cream,
         cardTheme: CardThemeData(
           color: AppColors.white,
           elevation: 2,
@@ -46,8 +47,8 @@ class MitraCareApp extends ConsumerWidget {
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.secondary,
-            foregroundColor: AppColors.darkText,
+            backgroundColor: AppColors.primary,
+            foregroundColor: Colors.white,
             minimumSize: const Size(0, 56),
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
             shape: RoundedRectangleBorder(
@@ -78,6 +79,7 @@ class MitraCareApp extends ConsumerWidget {
           seedColor: AppColors.primary,
           primary: AppColors.secondary,
           secondary: AppColors.secondary,
+          surface: AppColors.darkCard,
         ),
         scaffoldBackgroundColor: AppColors.darkSurface,
         elevatedButtonTheme: ElevatedButtonThemeData(
