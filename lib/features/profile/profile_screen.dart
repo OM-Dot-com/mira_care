@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/validators.dart';
@@ -10,7 +9,6 @@ import '../../widgets/app_scaffold.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_text_field.dart';
 import '../../widgets/section_card.dart';
-import '../../widgets/status_chip.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
@@ -118,6 +116,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 controller: pinCtrl,
                 label: 'PIN Code',
                 hintText: '6 digits',
+                keyboardType: TextInputType.number,
               ),
             ],
           ),
@@ -189,34 +188,33 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               const SizedBox(height: 10),
               CustomTextField(
                 controller: phoneCtrl,
-                label: 'Phone',
-                hintText: '10-digit phone',
+                label: 'Phone Number',
+                hintText: 'Optional phone',
                 keyboardType: TextInputType.phone,
               ),
               const SizedBox(height: 10),
               CustomTextField(
                 controller: addrCtrl,
                 label: 'Address',
-                hintText: 'Residence address',
-                maxLines: 2,
+                hintText: 'Where care is needed',
               ),
               const SizedBox(height: 10),
               CustomTextField(
                 controller: prefCtrl,
-                label: 'Assistance Preferences',
-                hintText: 'Wheelchair, language, pace...',
+                label: 'Special Preferences / Medical Notes',
+                hintText: 'e.g. wheelchair assistance, soft-spoken',
               ),
               const SizedBox(height: 10),
               CustomTextField(
                 controller: emgNameCtrl,
                 label: 'Emergency Contact Name',
-                hintText: 'Contact name',
+                hintText: 'Family member name',
               ),
               const SizedBox(height: 10),
               CustomTextField(
                 controller: emgPhoneCtrl,
                 label: 'Emergency Contact Phone',
-                hintText: 'Phone number',
+                hintText: '10-digit mobile number',
                 keyboardType: TextInputType.phone,
               ),
             ],
@@ -263,8 +261,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final seniorsAsync = ref.watch(seniorProfilesProvider);
     final addressesAsync = ref.watch(userAddressesProvider);
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final headingColor = isDark ? Colors.white : AppColors.darkText;
+    final subtitleColor = isDark
+        ? AppColors.darkSecondaryText
+        : AppColors.greyText;
+
     return AppScaffold(
-      bannerText: 'My Account • Mitra Care Profile',
+      bannerText: 'My Account • DNM Care Profile',
       maxContentWidth: 760,
       body: profileAsync.when(
         loading: () => const SizedBox(
@@ -295,7 +299,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             return const Center(
               child: Text(
                 'No user signed in.',
-                style: TextStyle(color: Colors.white, fontSize: 18),
+                style: TextStyle(fontSize: 18),
               ),
             );
           }
@@ -312,307 +316,96 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
+                    Text(
                       'Account Profile',
                       style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 32,
-                        fontWeight: FontWeight.w800,
+                        color: headingColor,
+                        fontSize: 30,
+                        fontWeight: FontWeight.w900,
                       ),
                     ),
-                    StatusChip(status: role),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.secondary.withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        role.toUpperCase(),
+                        style: const TextStyle(
+                          color: AppColors.primaryDark,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.8,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Manage your personal info, saved addresses, senior citizen profiles, and security.',
-                  style: TextStyle(color: AppColors.cream, fontSize: 16),
+                const SizedBox(height: 6),
+                Text(
+                  'Manage your account details and saved preferences.',
+                  style: TextStyle(color: subtitleColor, fontSize: 15),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 20),
 
+                // Personal Details Card
                 SectionCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'Email Address',
+                      Text(
+                        'Personal Information',
                         style: TextStyle(
-                          color: AppColors.greyText,
+                          color: headingColor,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        'Email Address (Read-only)',
+                        style: TextStyle(
+                          color: subtitleColor,
                           fontSize: 13,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         email,
-                        style: const TextStyle(
-                          color: AppColors.darkText,
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
+                        style: TextStyle(
+                          color: headingColor,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 18),
-
-                CustomTextField(
-                  controller: _fullNameController,
-                  label: 'Full Name',
-                  hintText: 'Enter your full name',
-                  validator: Validators.validateFullName,
-                  enabled: !_isSaving,
-                  prefixIcon: const Icon(
-                    Icons.person_outline,
-                    color: AppColors.primary,
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                CustomTextField(
-                  controller: _phoneController,
-                  label: 'Phone Number',
-                  hintText: 'Enter your phone number',
-                  keyboardType: TextInputType.phone,
-                  validator: Validators.validatePhone,
-                  enabled: !_isSaving,
-                  prefixIcon: const Icon(
-                    Icons.phone_outlined,
-                    color: AppColors.primary,
-                  ),
-                ),
-                const SizedBox(height: 18),
-
-                CustomButton(
-                  text: 'Save Profile Changes',
-                  isLoading: _isSaving,
-                  onPressed: () => _handleSave(user.id),
-                ),
-
-                if (role == 'family') ...[
-                  const SizedBox(height: 28),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Expanded(
-                        child: Text(
-                          'Senior Profiles',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
+                      const SizedBox(height: 18),
+                      CustomTextField(
+                        controller: _fullNameController,
+                        label: 'Full Name',
+                        hintText: 'Enter your full name',
+                        validator: Validators.validateFullName,
                       ),
-                      const SizedBox(width: 8),
-                      ElevatedButton.icon(
-                        onPressed: () => _showAddSeniorDialog(user.id),
-                        style: ElevatedButton.styleFrom(
-                          minimumSize: const Size(0, 42),
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                        ),
-                        icon: const Icon(Icons.add, size: 18),
-                        label: const Text('Add Senior'),
+                      const SizedBox(height: 14),
+                      CustomTextField(
+                        controller: _phoneController,
+                        label: 'Phone Number',
+                        hintText: '10-digit mobile number',
+                        keyboardType: TextInputType.phone,
+                        validator: Validators.validatePhone,
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  seniorsAsync.when(
-                    loading: () => const Text(
-                      'Loading...',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                    error: (_, _) => const SizedBox.shrink(),
-                    data: (seniors) {
-                      if (seniors.isEmpty) {
-                        return const SectionCard(
-                          child: Text(
-                            'No saved senior profiles yet. Save details to auto-fill future bookings.',
-                          ),
-                        );
-                      }
-                      return Column(
-                        children: seniors.map((s) {
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: SectionCard(
-                              child: ListTile(
-                                contentPadding: EdgeInsets.zero,
-                                leading: const Icon(
-                                  Icons.elderly,
-                                  color: AppColors.primary,
-                                ),
-                                title: Text(
-                                  '${s.fullName} (${s.age} yrs)',
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                subtitle: Text(
-                                  [s.phone, s.address]
-                                      .where((e) => e != null && e.isNotEmpty)
-                                      .join(' • '),
-                                ),
-                                trailing: IconButton(
-                                  icon: const Icon(
-                                    Icons.delete_outline,
-                                    color: AppColors.error,
-                                  ),
-                                  onPressed: () async {
-                                    await ref
-                                        .read(familyProfileServiceProvider)
-                                        .deleteSeniorProfile(s.id);
-                                    ref.invalidate(seniorProfilesProvider);
-                                  },
-                                ),
-                              ),
-                            ),
-                          );
-                        }).toList(),
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 24),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Expanded(
-                        child: Text(
-                          'Saved Addresses',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w800,
-                          ),
+                      const SizedBox(height: 20),
+                      SizedBox(
+                        width: double.infinity,
+                        child: CustomButton(
+                          text: 'Save Profile Changes',
+                          isLoading: _isSaving,
+                          onPressed: () => _handleSave(user.id),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      ElevatedButton.icon(
-                        onPressed: () => _showAddAddressDialog(user.id),
-                        style: ElevatedButton.styleFrom(
-                          minimumSize: const Size(0, 42),
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                        ),
-                        icon: const Icon(Icons.add_location_alt, size: 18),
-                        label: const Text('Add Address'),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  addressesAsync.when(
-                    loading: () => const Text(
-                      'Loading...',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                    error: (_, _) => const SizedBox.shrink(),
-                    data: (addresses) {
-                      if (addresses.isEmpty) {
-                        return const SectionCard(
-                          child: Text('No saved addresses yet.'),
-                        );
-                      }
-                      return Column(
-                        children: addresses.map((a) {
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: SectionCard(
-                              child: ListTile(
-                                contentPadding: EdgeInsets.zero,
-                                leading: const Icon(
-                                  Icons.location_on_outlined,
-                                  color: AppColors.primary,
-                                ),
-                                title: Text(
-                                  a.label,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                subtitle: Text(a.fullAddress),
-                                trailing: IconButton(
-                                  icon: const Icon(
-                                    Icons.delete_outline,
-                                    color: AppColors.error,
-                                  ),
-                                  onPressed: () async {
-                                    await ref
-                                        .read(familyProfileServiceProvider)
-                                        .deleteAddress(a.id);
-                                    ref.invalidate(userAddressesProvider);
-                                  },
-                                ),
-                              ),
-                            ),
-                          );
-                        }).toList(),
-                      );
-                    },
-                  ),
-                ],
-
-                if (role == 'companion') ...[
-                  const SizedBox(height: 24),
-                  SectionCard(
-                    child: Column(
-                      children: [
-                        ListTile(
-                          leading: const Icon(
-                            Icons.verified_user_outlined,
-                            color: AppColors.primary,
-                          ),
-                          title: const Text(
-                            'Companion Bio, Skills & Docs',
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: () => context.go('/companion'),
-                        ),
-                        const Divider(),
-                        ListTile(
-                          leading: const Icon(
-                            Icons.calendar_month,
-                            color: AppColors.primary,
-                          ),
-                          title: const Text(
-                            'Manage Weekly Availability',
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: () => context.go('/companion/availability'),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-
-                const SizedBox(height: 24),
-                SectionCard(
-                  child: Column(
-                    children: [
-                      ListTile(
-                        leading: const Icon(
-                          Icons.lock_reset,
-                          color: AppColors.primary,
-                        ),
-                        title: const Text(
-                          'Change Password',
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => context.push('/reset-password'),
-                      ),
-                      const Divider(),
-                      ListTile(
-                        leading: const Icon(
-                          Icons.settings_outlined,
-                          color: AppColors.primary,
-                        ),
-                        title: const Text(
-                          'App Settings & Policies',
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => context.go('/settings'),
                       ),
                     ],
                   ),
@@ -620,25 +413,231 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
                 const SizedBox(height: 20),
 
-                SizedBox(
-                  width: double.infinity,
-                  height: 58,
-                  child: OutlinedButton.icon(
-                    onPressed: () => ref.read(authServiceProvider).signOut(),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.error,
-                      side: const BorderSide(color: AppColors.error, width: 2),
-                    ),
-                    icon: const Icon(Icons.logout, color: AppColors.error),
-                    label: const Text(
-                      'Sign Out',
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.bold,
+                // Senior Profiles Section (For Family)
+                if (role == 'family') ...[
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Senior Citizens in Care',
+                        style: TextStyle(
+                          color: headingColor,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      TextButton.icon(
+                        onPressed: () =>
+                            _showAddSeniorDialog(profile?['id'] ?? user.id),
+                        icon: const Icon(Icons.add, size: 18),
+                        label: const Text('Add Senior'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  seniorsAsync.when(
+                    loading: () => const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.secondary,
                       ),
                     ),
+                    error: (e, _) => Text('Error loading seniors: $e'),
+                    data: (seniors) {
+                      if (seniors.isEmpty) {
+                        return SectionCard(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  Icons.elderly,
+                                  color: AppColors.primary,
+                                  size: 32,
+                                ),
+                                const SizedBox(width: 14),
+                                Expanded(
+                                  child: Text(
+                                    'No senior profiles added yet. Add your parents or grandparents to streamline bookings.',
+                                    style: TextStyle(
+                                      color: subtitleColor,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      }
+                      return Column(
+                        children: seniors.map((s) {
+                          return Container(
+                            margin: const EdgeInsets.only(bottom: 12),
+                            child: SectionCard(
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.primary.withValues(
+                                        alpha: 0.1,
+                                      ),
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                    child: const Icon(
+                                      Icons.person,
+                                      color: AppColors.primary,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 14),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          s.fullName,
+                                          style: TextStyle(
+                                            color: headingColor,
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          'Age: ${s.age} • ${s.phone ?? 'No phone'}',
+                                          style: TextStyle(
+                                            color: subtitleColor,
+                                            fontSize: 13,
+                                          ),
+                                        ),
+                                        if (s.specialPreferences != null &&
+                                            s.specialPreferences!
+                                                .isNotEmpty) ...[
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            'Notes: ${s.specialPreferences}',
+                                            style: TextStyle(
+                                              color: subtitleColor,
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                        ],
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      );
+                    },
                   ),
+                  const SizedBox(height: 20),
+                ],
+
+                // Saved Addresses Section
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Saved Addresses',
+                      style: TextStyle(
+                        color: headingColor,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    TextButton.icon(
+                      onPressed: () => _showAddAddressDialog(user.id),
+                      icon: const Icon(Icons.add, size: 18),
+                      label: const Text('Add Address'),
+                    ),
+                  ],
                 ),
+                const SizedBox(height: 10),
+                addressesAsync.when(
+                  loading: () => const Center(
+                    child: CircularProgressIndicator(
+                      color: AppColors.secondary,
+                    ),
+                  ),
+                  error: (e, _) => Text('Error loading addresses: $e'),
+                  data: (addrs) {
+                    if (addrs.isEmpty) {
+                      return SectionCard(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          child: Row(
+                            children: [
+                              const Icon(
+                                Icons.location_on_outlined,
+                                color: AppColors.primary,
+                                size: 32,
+                              ),
+                              const SizedBox(width: 14),
+                              Expanded(
+                                child: Text(
+                                  'No saved addresses yet. Add your parents\' location for quick booking selection.',
+                                  style: TextStyle(
+                                    color: subtitleColor,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }
+                    return Column(
+                      children: addrs.map((a) {
+                        return Container(
+                          margin: const EdgeInsets.only(bottom: 12),
+                          child: SectionCard(
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  Icons.home,
+                                  color: AppColors.primary,
+                                ),
+                                const SizedBox(width: 14),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        a.label,
+                                        style: TextStyle(
+                                          color: headingColor,
+                                          fontWeight: FontWeight.w800,
+                                          fontSize: 15,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        a.fullAddress,
+                                        style: TextStyle(
+                                          color: subtitleColor,
+                                          fontSize: 13,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                    );
+                  },
+                ),
+
+                const SizedBox(height: 40),
               ],
             ),
           );
