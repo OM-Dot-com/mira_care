@@ -17,35 +17,38 @@ class SettingsScreen extends ConsumerWidget {
     final textScale = ref.watch(textScaleProvider);
     final notifPrefs = ref.watch(notificationPrefsProvider);
 
+    final headingColor = isDark ? Colors.white : AppColors.darkText;
+    final subtitleColor = isDark ? const Color(0xFFD0C8D8) : AppColors.greyText;
+
     return AppScaffold(
       bannerText: 'Settings • Preferences & Policies',
       maxContentWidth: 740,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'Settings',
             style: TextStyle(
-              color: Colors.white,
-              fontSize: 32,
-              fontWeight: FontWeight.w800,
+              color: headingColor,
+              fontSize: 30,
+              fontWeight: FontWeight.w900,
             ),
           ),
-          const SizedBox(height: 8),
-          const Text(
-            'Customize display accessibility, notifications, and review Mitra Care policies.',
-            style: TextStyle(color: AppColors.cream, fontSize: 16),
+          const SizedBox(height: 6),
+          Text(
+            'Customize display accessibility, notifications, and review DNM Care policies.',
+            style: TextStyle(color: subtitleColor, fontSize: 15, height: 1.4),
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 16),
 
           SectionCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Appearance & Accessibility',
                   style: TextStyle(
-                    color: AppColors.darkText,
+                    color: headingColor,
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
                   ),
@@ -53,28 +56,30 @@ class SettingsScreen extends ConsumerWidget {
                 const SizedBox(height: 12),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text(
+                  title: Text(
                     'Dark Mode',
                     style: TextStyle(
-                      color: AppColors.darkText,
+                      color: headingColor,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  subtitle: const Text(
+                  subtitle: Text(
                     'Switch between light and dark theme',
-                    style: TextStyle(color: AppColors.greyText),
+                    style: TextStyle(color: subtitleColor),
                   ),
                   value: isDark,
                   activeThumbColor: AppColors.secondary,
                   onChanged: (val) =>
                       ref.read(darkModeProvider.notifier).toggle(val),
                 ),
-                const Divider(),
+                Divider(
+                  color: isDark ? const Color(0xFF494052) : Colors.grey.shade200,
+                ),
                 const SizedBox(height: 8),
-                const Text(
+                Text(
                   'Text Size Accessibility',
                   style: TextStyle(
-                    color: AppColors.darkText,
+                    color: headingColor,
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),
@@ -87,9 +92,13 @@ class SettingsScreen extends ConsumerWidget {
                       label: const Text('Normal'),
                       selected: textScale == 1.0,
                       selectedColor: AppColors.secondary,
-                      backgroundColor: AppColors.cream,
-                      labelStyle: const TextStyle(
-                        color: AppColors.darkText,
+                      backgroundColor: isDark
+                          ? const Color(0xFF332A40)
+                          : AppColors.cream,
+                      labelStyle: TextStyle(
+                        color: textScale == 1.0
+                            ? AppColors.darkText
+                            : headingColor,
                         fontWeight: FontWeight.bold,
                       ),
                       onSelected: (_) =>
@@ -99,9 +108,13 @@ class SettingsScreen extends ConsumerWidget {
                       label: const Text('Large'),
                       selected: textScale == 1.15,
                       selectedColor: AppColors.secondary,
-                      backgroundColor: AppColors.cream,
-                      labelStyle: const TextStyle(
-                        color: AppColors.darkText,
+                      backgroundColor: isDark
+                          ? const Color(0xFF332A40)
+                          : AppColors.cream,
+                      labelStyle: TextStyle(
+                        color: textScale == 1.15
+                            ? AppColors.darkText
+                            : headingColor,
                         fontWeight: FontWeight.bold,
                       ),
                       onSelected: (_) =>
@@ -111,9 +124,13 @@ class SettingsScreen extends ConsumerWidget {
                       label: const Text('Extra Large'),
                       selected: textScale == 1.3,
                       selectedColor: AppColors.secondary,
-                      backgroundColor: AppColors.cream,
-                      labelStyle: const TextStyle(
-                        color: AppColors.darkText,
+                      backgroundColor: isDark
+                          ? const Color(0xFF332A40)
+                          : AppColors.cream,
+                      labelStyle: TextStyle(
+                        color: textScale == 1.3
+                            ? AppColors.darkText
+                            : headingColor,
                         fontWeight: FontWeight.bold,
                       ),
                       onSelected: (_) =>
@@ -125,16 +142,16 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
 
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
 
           SectionCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Notification Preferences',
                   style: TextStyle(
-                    color: AppColors.darkText,
+                    color: headingColor,
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
                   ),
@@ -142,16 +159,16 @@ class SettingsScreen extends ConsumerWidget {
                 const SizedBox(height: 12),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text(
+                  title: Text(
                     'Booking Updates',
                     style: TextStyle(
-                      color: AppColors.darkText,
+                      color: headingColor,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  subtitle: const Text(
+                  subtitle: Text(
                     'Confirmations, assignments & cancellations',
-                    style: TextStyle(color: AppColors.greyText),
+                    style: TextStyle(color: subtitleColor),
                   ),
                   value: notifPrefs.bookingUpdates,
                   activeThumbColor: AppColors.secondary,
@@ -161,16 +178,16 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text(
+                  title: Text(
                     'Live Visit Alerts',
                     style: TextStyle(
-                      color: AppColors.darkText,
+                      color: headingColor,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  subtitle: const Text(
+                  subtitle: Text(
                     'On the way, arrived, started & completed',
-                    style: TextStyle(color: AppColors.greyText),
+                    style: TextStyle(color: subtitleColor),
                   ),
                   value: notifPrefs.visitStatusAlerts,
                   activeThumbColor: AppColors.secondary,
@@ -180,16 +197,16 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text(
+                  title: Text(
                     'Service Reminders',
                     style: TextStyle(
-                      color: AppColors.darkText,
+                      color: headingColor,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  subtitle: const Text(
+                  subtitle: Text(
                     'Reminders for upcoming scheduled visits',
-                    style: TextStyle(color: AppColors.greyText),
+                    style: TextStyle(color: subtitleColor),
                   ),
                   value: notifPrefs.serviceReminders,
                   activeThumbColor: AppColors.secondary,
@@ -201,7 +218,7 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
 
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
 
           SectionCard(
             child: Column(
@@ -209,92 +226,123 @@ class SettingsScreen extends ConsumerWidget {
                 ListTile(
                   leading: const Icon(
                     Icons.lock_reset,
-                    color: AppColors.primary,
+                    color: AppColors.secondary,
                   ),
-                  title: const Text(
+                  title: Text(
                     'Change Password',
                     style: TextStyle(
-                      color: AppColors.darkText,
+                      color: headingColor,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  trailing: const Icon(Icons.chevron_right, color: AppColors.primary),
+                  trailing: const Icon(
+                    Icons.chevron_right,
+                    color: AppColors.secondary,
+                  ),
                   onTap: () => context.push('/reset-password'),
                 ),
-                const Divider(),
+                Divider(
+                  color: isDark ? const Color(0xFF494052) : Colors.grey.shade200,
+                ),
                 ListTile(
                   leading: const Icon(
                     Icons.help_outline,
-                    color: AppColors.primary,
+                    color: AppColors.secondary,
                   ),
-                  title: const Text(
+                  title: Text(
                     'Help & Support',
                     style: TextStyle(
-                      color: AppColors.darkText,
+                      color: headingColor,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  trailing: const Icon(Icons.chevron_right, color: AppColors.primary),
+                  trailing: const Icon(
+                    Icons.chevron_right,
+                    color: AppColors.secondary,
+                  ),
                   onTap: () => context.push('/support'),
                 ),
-                const Divider(),
+                Divider(
+                  color: isDark ? const Color(0xFF494052) : Colors.grey.shade200,
+                ),
                 ListTile(
-                  leading: const Icon(Icons.security, color: AppColors.primary),
-                  title: const Text(
+                  leading: const Icon(
+                    Icons.security,
+                    color: AppColors.secondary,
+                  ),
+                  title: Text(
                     'Safety Guidelines',
                     style: TextStyle(
-                      color: AppColors.darkText,
+                      color: headingColor,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  trailing: const Icon(Icons.chevron_right, color: AppColors.primary),
+                  trailing: const Icon(
+                    Icons.chevron_right,
+                    color: AppColors.secondary,
+                  ),
                   onTap: () => context.push('/safety'),
                 ),
-                const Divider(),
+                Divider(
+                  color: isDark ? const Color(0xFF494052) : Colors.grey.shade200,
+                ),
                 ListTile(
                   leading: const Icon(
                     Icons.privacy_tip_outlined,
-                    color: AppColors.primary,
+                    color: AppColors.secondary,
                   ),
-                  title: const Text(
+                  title: Text(
                     'Privacy Policy',
                     style: TextStyle(
-                      color: AppColors.darkText,
+                      color: headingColor,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  trailing: const Icon(Icons.chevron_right, color: AppColors.primary),
+                  trailing: const Icon(
+                    Icons.chevron_right,
+                    color: AppColors.secondary,
+                  ),
                   onTap: () => context.push('/privacy'),
                 ),
-                const Divider(),
+                Divider(
+                  color: isDark ? const Color(0xFF494052) : Colors.grey.shade200,
+                ),
                 ListTile(
                   leading: const Icon(
                     Icons.description_outlined,
-                    color: AppColors.primary,
+                    color: AppColors.secondary,
                   ),
-                  title: const Text(
+                  title: Text(
                     'Terms & Conditions',
                     style: TextStyle(
-                      color: AppColors.darkText,
+                      color: headingColor,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  trailing: const Icon(Icons.chevron_right, color: AppColors.primary),
+                  trailing: const Icon(
+                    Icons.chevron_right,
+                    color: AppColors.secondary,
+                  ),
                   onTap: () => context.push('/terms'),
                 ),
-                const Divider(),
-                const ListTile(
-                  leading: Icon(Icons.info_outline, color: AppColors.primary),
+                Divider(
+                  color: isDark ? const Color(0xFF494052) : Colors.grey.shade200,
+                ),
+                ListTile(
+                  leading: const Icon(
+                    Icons.info_outline,
+                    color: AppColors.secondary,
+                  ),
                   title: Text(
-                    'About Mitra Care',
+                    'About DNM Care',
                     style: TextStyle(
-                      color: AppColors.darkText,
+                      color: headingColor,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   subtitle: Text(
-                    'Mitra Care connects families with admin-verified non-clinical senior companions. Version 1.0.0',
-                    style: TextStyle(color: AppColors.greyText),
+                    'DNM Care connects families with admin-verified non-clinical senior companions. Version 1.0.0',
+                    style: TextStyle(color: subtitleColor),
                   ),
                 ),
               ],

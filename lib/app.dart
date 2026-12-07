@@ -77,11 +77,19 @@ class MitraCareApp extends ConsumerWidget {
         colorScheme: ColorScheme.fromSeed(
           brightness: Brightness.dark,
           seedColor: AppColors.primary,
-          primary: AppColors.secondary,
+          primary: const Color(0xFFB995E8),
           secondary: AppColors.secondary,
-          surface: AppColors.darkCard,
+          surface: const Color(0xFF292235),
         ),
-        scaffoldBackgroundColor: AppColors.darkSurface,
+        scaffoldBackgroundColor: const Color(0xFF171321),
+        cardTheme: CardThemeData(
+          color: const Color(0xFF292235),
+          elevation: 2,
+          shadowColor: const Color(0x33000000),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+          ),
+        ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.secondary,
