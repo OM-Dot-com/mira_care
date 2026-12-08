@@ -73,18 +73,21 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final headingColor = isDark ? Colors.white : AppColors.darkText;
+    final subtitleColor = isDark
+        ? AppColors.darkSecondaryText
+        : AppColors.greyText;
+
     return AppScaffold(
       bannerText: 'Welcome Back • Verified Senior Care',
       showNavigation: false,
       maxContentWidth: 540,
       headerAction: TextButton(
         onPressed: () => context.go('/welcome'),
-        child: const Text(
+        child: Text(
           'Home',
-          style: TextStyle(
-            color: AppColors.darkText,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(color: headingColor, fontWeight: FontWeight.bold),
         ),
       ),
       body: Form(
@@ -93,33 +96,29 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 8),
-            const Text.rich(
+            Text.rich(
               TextSpan(
                 children: [
                   TextSpan(
                     text: 'Log in to\n',
-                    style: TextStyle(color: Colors.white),
+                    style: TextStyle(color: headingColor),
                   ),
-                  TextSpan(
+                  const TextSpan(
                     text: 'your account.',
                     style: TextStyle(color: AppColors.secondary),
                   ),
                 ],
               ),
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 40,
                 fontWeight: FontWeight.w800,
                 height: 1.15,
               ),
             ),
             const SizedBox(height: 14),
-            const Text(
+            Text(
               'Access visit tracking, companion details, and manage bookings for your loved ones.',
-              style: TextStyle(
-                color: AppColors.cream,
-                fontSize: 17,
-                height: 1.6,
-              ),
+              style: TextStyle(color: subtitleColor, fontSize: 17, height: 1.6),
             ),
             const SizedBox(height: 32),
             CustomTextField(
@@ -188,14 +187,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             Center(
               child: TextButton(
                 onPressed: _isLoading ? null : () => context.go('/register'),
-                child: const Text.rich(
+                child: Text.rich(
                   TextSpan(
                     children: [
                       TextSpan(
                         text: "Don't have an account? ",
-                        style: TextStyle(color: AppColors.cream, fontSize: 16),
+                        style: TextStyle(color: subtitleColor, fontSize: 16),
                       ),
-                      TextSpan(
+                      const TextSpan(
                         text: 'Sign Up',
                         style: TextStyle(
                           color: AppColors.secondary,

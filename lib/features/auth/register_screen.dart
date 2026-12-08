@@ -91,7 +91,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
-              'Account created successfully! Welcome to Mitra Care.',
+              'Account created successfully! Welcome to DNM Care.',
               style: TextStyle(fontSize: 16),
             ),
             backgroundColor: AppColors.success,
@@ -119,19 +119,21 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     final strength = Validators.evaluatePasswordStrength(
       _passwordController.text,
     );
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final headingColor = isDark ? Colors.white : AppColors.darkText;
+    final subtitleColor = isDark
+        ? AppColors.darkSecondaryText
+        : AppColors.greyText;
 
     return AppScaffold(
-      bannerText: 'Join Mitra Care • Verified Senior Companionship',
+      bannerText: 'Join DNM Care • Verified Senior Companionship',
       showNavigation: false,
       maxContentWidth: 560,
       headerAction: TextButton(
         onPressed: () => context.go('/login'),
-        child: const Text(
+        child: Text(
           'Log In',
-          style: TextStyle(
-            color: AppColors.darkText,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(color: headingColor, fontWeight: FontWeight.bold),
         ),
       ),
       body: Form(
@@ -140,41 +142,37 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 8),
-            const Text.rich(
+            Text.rich(
               TextSpan(
                 children: [
                   TextSpan(
                     text: 'Create your\n',
-                    style: TextStyle(color: Colors.white),
+                    style: TextStyle(color: headingColor),
                   ),
-                  TextSpan(
-                    text: 'Mitra Care account.',
+                  const TextSpan(
+                    text: 'DNM Care account.',
                     style: TextStyle(color: AppColors.secondary),
                   ),
                 ],
               ),
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 38,
                 fontWeight: FontWeight.w800,
                 height: 1.15,
               ),
             ),
             const SizedBox(height: 14),
-            const Text(
+            Text(
               'Register as a family member to book visits, or apply as a companion (verified by admin before receiving bookings).',
-              style: TextStyle(
-                color: AppColors.cream,
-                fontSize: 16,
-                height: 1.55,
-              ),
+              style: TextStyle(color: subtitleColor, fontSize: 16, height: 1.55),
             ),
             const SizedBox(height: 24),
 
-            // Safe role choice (Family vs Companion application only — never admin/verified)
-            const Text(
+            // Safe role choice
+            Text(
               'I am registering as',
               style: TextStyle(
-                color: Colors.white,
+                color: headingColor,
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
               ),
@@ -188,6 +186,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     subtitle: 'Book companions',
                     icon: Icons.family_restroom,
                     selected: _selectedAccountType == 'family',
+                    isDark: isDark,
                     onTap: _isLoading
                         ? null
                         : () => setState(() => _selectedAccountType = 'family'),
@@ -200,6 +199,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     subtitle: 'Requires verification',
                     icon: Icons.volunteer_activism,
                     selected: _selectedAccountType == 'companion',
+                    isDark: isDark,
                     onTap: _isLoading
                         ? null
                         : () => setState(
@@ -288,7 +288,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       child: LinearProgressIndicator(
                         value: strength.progress,
                         minHeight: 7,
-                        backgroundColor: Colors.white24,
+                        backgroundColor: isDark
+                            ? Colors.white24
+                            : Colors.grey.shade300,
                         valueColor: AlwaysStoppedAnimation<Color>(
                           _strengthColor(strength.level),
                         ),
@@ -336,84 +338,45 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 },
               ),
             ),
-
             const SizedBox(height: 20),
 
-            Row(
-              children: [
-                Checkbox(
-                  value: _agreedToTerms,
-                  activeColor: AppColors.secondary,
-                  checkColor: AppColors.darkText,
-                  onChanged: (val) {
-                    setState(() => _agreedToTerms = val ?? false);
-                  },
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(
+                'I agree to the Terms of Service & Privacy Policy',
+                style: TextStyle(
+                  color: headingColor,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
                 ),
-                Expanded(
-                  child: Wrap(
-                    children: [
-                      const Text(
-                        'I agree to the ',
-                        style: TextStyle(color: Colors.white, fontSize: 14),
-                      ),
-                      GestureDetector(
-                        onTap: () => context.push('/terms'),
-                        child: const Text(
-                          'Terms of Service',
-                          style: TextStyle(
-                            color: AppColors.secondary,
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            decoration: TextDecoration.underline,
-                            decorationColor: AppColors.secondary,
-                          ),
-                        ),
-                      ),
-                      const Text(
-                        ' and ',
-                        style: TextStyle(color: Colors.white, fontSize: 14),
-                      ),
-                      GestureDetector(
-                        onTap: () => context.push('/privacy'),
-                        child: const Text(
-                          'Privacy Policy',
-                          style: TextStyle(
-                            color: AppColors.secondary,
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            decoration: TextDecoration.underline,
-                            decorationColor: AppColors.secondary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+              ),
+              value: _agreedToTerms,
+              activeColor: AppColors.primary,
+              onChanged: _isLoading
+                  ? null
+                  : (v) => setState(() => _agreedToTerms = v ?? false),
             ),
-
-            const SizedBox(height: 26),
+            const SizedBox(height: 24),
 
             CustomButton(
               text: 'Create Account',
-              icon: Icons.arrow_forward,
+              icon: Icons.person_add_outlined,
               isLoading: _isLoading,
               onPressed: _handleRegister,
             ),
-
-            const SizedBox(height: 22),
+            const SizedBox(height: 20),
 
             Center(
               child: TextButton(
                 onPressed: _isLoading ? null : () => context.go('/login'),
-                child: const Text.rich(
+                child: Text.rich(
                   TextSpan(
                     children: [
                       TextSpan(
                         text: 'Already have an account? ',
-                        style: TextStyle(color: AppColors.cream, fontSize: 16),
+                        style: TextStyle(color: subtitleColor, fontSize: 16),
                       ),
-                      TextSpan(
+                      const TextSpan(
                         text: 'Log In',
                         style: TextStyle(
                           color: AppColors.secondary,
@@ -441,6 +404,7 @@ class _RoleOptionTile extends StatelessWidget {
   final String subtitle;
   final IconData icon;
   final bool selected;
+  final bool isDark;
   final VoidCallback? onTap;
 
   const _RoleOptionTile({
@@ -448,6 +412,7 @@ class _RoleOptionTile extends StatelessWidget {
     required this.subtitle,
     required this.icon,
     required this.selected,
+    required this.isDark,
     required this.onTap,
   });
 
@@ -461,26 +426,38 @@ class _RoleOptionTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: selected
               ? AppColors.secondary
-              : Colors.white.withValues(alpha: 0.12),
+              : (isDark ? AppColors.darkCard : Colors.white),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: selected ? AppColors.secondary : Colors.white30,
+            color: selected
+                ? AppColors.secondary
+                : (isDark ? AppColors.darkBorder : Colors.grey.shade300),
             width: 2,
           ),
+          boxShadow: [
+            if (!selected)
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.03),
+                blurRadius: 6,
+                offset: const Offset(0, 2),
+              ),
+          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(
               icon,
-              color: selected ? AppColors.darkText : Colors.white,
+              color: selected ? AppColors.darkText : AppColors.primary,
               size: 24,
             ),
             const SizedBox(height: 8),
             Text(
               title,
               style: TextStyle(
-                color: selected ? AppColors.darkText : Colors.white,
+                color: selected
+                    ? AppColors.darkText
+                    : (isDark ? Colors.white : AppColors.darkText),
                 fontSize: 15,
                 fontWeight: FontWeight.w800,
               ),
@@ -489,7 +466,11 @@ class _RoleOptionTile extends StatelessWidget {
             Text(
               subtitle,
               style: TextStyle(
-                color: selected ? AppColors.darkText : AppColors.cream,
+                color: selected
+                    ? AppColors.darkText
+                    : (isDark
+                          ? AppColors.darkSecondaryText
+                          : AppColors.greyText),
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),

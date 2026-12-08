@@ -65,12 +65,18 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final headingColor = isDark ? Colors.white : AppColors.darkText;
+    final subtitleColor = isDark
+        ? AppColors.darkSecondaryText
+        : AppColors.greyText;
+
     return AppScaffold(
-      bannerText: 'Account Recovery • Mitra Care',
+      bannerText: 'Account Recovery • DNM Care',
       showNavigation: false,
       maxContentWidth: 540,
       headerAction: IconButton(
-        icon: const Icon(Icons.arrow_back, color: AppColors.darkText),
+        icon: Icon(Icons.arrow_back, color: headingColor),
         onPressed: () => context.go('/login'),
       ),
       body: _sent
@@ -83,10 +89,10 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     size: 64,
                   ),
                   const SizedBox(height: 16),
-                  const Text(
+                  Text(
                     'Reset Link Sent',
                     style: TextStyle(
-                      color: AppColors.darkText,
+                      color: headingColor,
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
                     ),
@@ -96,8 +102,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     'We sent a password reset email to ${_emailController.text.trim()}. '
                     'Open the link in your inbox to set a new password.',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: AppColors.greyText,
+                    style: TextStyle(
+                      color: subtitleColor,
                       fontSize: 16,
                       height: 1.5,
                     ),
@@ -115,19 +121,19 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'Forgot Password?',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: headingColor,
                       fontSize: 36,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
                   const SizedBox(height: 10),
-                  const Text(
-                    'Enter the email address registered with your Mitra Care account and we will send you a secure reset link.',
+                  Text(
+                    'Enter the email address registered with your DNM Care account and we will send you a secure reset link.',
                     style: TextStyle(
-                      color: AppColors.cream,
+                      color: subtitleColor,
                       fontSize: 16,
                       height: 1.55,
                     ),

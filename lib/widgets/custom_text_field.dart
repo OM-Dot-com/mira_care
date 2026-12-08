@@ -32,19 +32,24 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final labelColor = isDark ? Colors.white : AppColors.darkText;
+    final fillColor = isDark ? AppColors.darkCard : Colors.white;
+    final textColor = isDark ? Colors.white : AppColors.darkText;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (label.isNotEmpty) ...[
           Text(
             label,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
+            style: TextStyle(
+              color: labelColor,
+              fontSize: 15,
+              fontWeight: FontWeight.w800,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
         ],
         TextFormField(
           controller: controller,
@@ -54,32 +59,36 @@ class CustomTextField extends StatelessWidget {
           maxLines: maxLines,
           validator: validator,
           onChanged: onChanged,
-          style: const TextStyle(
-            color: AppColors.darkText,
-            fontSize: 17,
+          style: TextStyle(
+            color: textColor,
+            fontSize: 16,
             fontWeight: FontWeight.w600,
           ),
           decoration: InputDecoration(
             filled: true,
-            fillColor: Colors.white,
+            fillColor: fillColor,
             hintText: hintText,
-            hintStyle: const TextStyle(color: AppColors.greyText),
+            hintStyle: TextStyle(
+              color: isDark ? AppColors.darkMutedText : AppColors.greyText,
+            ),
             prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,
             contentPadding: const EdgeInsets.symmetric(
-              horizontal: 24,
-              vertical: 20,
+              horizontal: 20,
+              vertical: 16,
             ),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(40),
+              borderRadius: BorderRadius.circular(30),
               borderSide: BorderSide.none,
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(40),
-              borderSide: BorderSide.none,
+              borderRadius: BorderRadius.circular(30),
+              borderSide: BorderSide(
+                color: isDark ? AppColors.darkBorder : Colors.transparent,
+              ),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(40),
+              borderRadius: BorderRadius.circular(30),
               borderSide: const BorderSide(
                 color: AppColors.secondary,
                 width: 2,
@@ -87,7 +96,7 @@ class CustomTextField extends StatelessWidget {
             ),
             errorStyle: const TextStyle(
               color: AppColors.secondary,
-              fontSize: 14,
+              fontSize: 13,
               fontWeight: FontWeight.bold,
             ),
           ),
