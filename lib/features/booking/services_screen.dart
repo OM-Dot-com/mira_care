@@ -15,43 +15,52 @@ class ServicesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final servicesAsync = ref.watch(servicesProvider);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final headingColor = isDark ? Colors.white : AppColors.darkText;
+    final subtitleColor = isDark
+        ? AppColors.darkSecondaryText
+        : AppColors.greyText;
 
     return AppScaffold(
       bannerText: 'Services • Non-Clinical Senior Companionship',
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'Companionship Services',
             style: TextStyle(
-              color: Colors.white,
+              color: headingColor,
               fontSize: 32,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w900,
             ),
           ),
-          const SizedBox(height: 8),
-          const Text(
+          const SizedBox(height: 6),
+          Text(
             'Choose a non-clinical support service tailored to your parent or elderly relative.',
-            style: TextStyle(color: AppColors.cream, fontSize: 16, height: 1.5),
+            style: TextStyle(color: subtitleColor, fontSize: 15, height: 1.4),
           ),
           const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: AppColors.cream,
+              color: isDark ? AppColors.darkCard : AppColors.cream,
               borderRadius: BorderRadius.circular(18),
               border: Border.all(color: AppColors.secondary, width: 1.5),
             ),
-            child: const Row(
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.info_outline, color: AppColors.primary, size: 24),
-                SizedBox(width: 12),
+                const Icon(
+                  Icons.info_outline,
+                  color: AppColors.primary,
+                  size: 24,
+                ),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     AppStrings.nonClinicalNote,
                     style: TextStyle(
-                      color: AppColors.darkText,
+                      color: headingColor,
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                       height: 1.45,
@@ -81,6 +90,7 @@ class ServicesScreen extends ConsumerWidget {
                   Text(
                     'Failed to load services.\n$err',
                     textAlign: TextAlign.center,
+                    style: TextStyle(color: headingColor),
                   ),
                   const SizedBox(height: 14),
                   ElevatedButton(
@@ -92,8 +102,11 @@ class ServicesScreen extends ConsumerWidget {
             ),
             data: (services) {
               if (services.isEmpty) {
-                return const SectionCard(
-                  child: Text('No active services found right now.'),
+                return SectionCard(
+                  child: Text(
+                    'No active services found right now.',
+                    style: TextStyle(color: headingColor),
+                  ),
                 );
               }
               return LayoutBuilder(
